@@ -1,11 +1,14 @@
-/* extension.js */
+/* extension.js - GNOME 46+ compatible version */
 'use strict';
 
-const { St, GObject, Gio, GLib } = imports.gi;
-const Main = imports.ui.main;
-const PanelMenu = imports.ui.panelMenu;
-const PopupMenu = imports.ui.popupMenu;
-const ModalDialog = imports.ui.modalDialog;
+import St from 'gi://St';
+import GObject from 'gi://GObject';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 
 let quickNotes;
 
@@ -288,26 +291,22 @@ const QuickNotesIndicator = GObject.registerClass(
  * Initialize the extension
  * @returns {QuickNotesIndicator} The extension's main indicator instance
  */
-function init() {
-    log('initializing quick-notes extension');
-}
+export default class QuickNotesExtension {
+    constructor() {
+        this._indicator = null;
+    }
 
-/**
- * Enable the extension
- */
-function enable() {
-    log('enabling quick-notes extension');
-    quickNotes = new QuickNotesIndicator();
-    Main.panel.addToStatusArea('quick-notes', quickNotes, 0, 'right');
-}
+    enable() {
+        log('enabling quick-notes extension');
+        this._indicator = new QuickNotesIndicator();
+        Main.panel.addToStatusArea('quick-notes', this._indicator, 0, 'right');
+    }
 
-/**
- * Disable the extension and clean up resources
- */
-function disable() {
-    log('disabling quick-notes extension');
-    if (quickNotes) {
-        quickNotes.destroy();
-        quickNotes = null;
+    disable() {
+        log('disabling quick-notes extension');
+        if (this._indicator) {
+            this._indicator.destroy();
+            this._indicator = null;
+        }
     }
 }
